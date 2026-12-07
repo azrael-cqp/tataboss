@@ -377,6 +377,7 @@ const PPL = {
       repsOnly: true,
       finisher: true,
       cardio: true,
+      banda: true,
       cum: "La FINAL, dupa ce ai terminat exercitiile cu greutati. Ritm de plimbare vioaie: viteza 4,5-5,5 km/h, inclinatie 2-4 % daca banda are. Ritmul corect e acela in care inca poti vorbi, dar nu ai mai putea canta. Fara alergare, niciodata.",
       lucreaza: "Inima, circulatia si arderea grasimii. Asta e partea care se vede cel mai mult pe cantar.",
       atentie: "NU te tine de bare in timp ce mergi - strica postura si injumatateste efortul. Daca ti se taie respiratia, scazi viteza, nu te opresti brusc. Ultimele 2 minute le faci lent, ca sa cobori pulsul.",
@@ -467,6 +468,7 @@ const PPL = {
       repsOnly: true,
       finisher: true,
       cardio: true,
+      banda: true,
       cum: "La FINAL, dupa ce ai terminat exercitiile cu greutati. Ritm de plimbare vioaie: viteza 4,5-5,5 km/h, inclinatie 2-4 % daca banda are. Ritmul corect e acela in care inca poti vorbi, dar nu ai mai putea canta. Fara alergare, niciodata.",
       lucreaza: "Inima, circulatia si arderea grasimii. Asta e partea care se vede cel mai mult pe cantar.",
       atentie: "NU te tine de bare in timp ce mergi - strica postura si injumatateste efortul. Daca ti se taie respiratia, scazi viteza, nu te opresti brusc. Ultimele 2 minute le faci lent, ca sa cobori pulsul.",
@@ -557,6 +559,7 @@ const PPL = {
       repsOnly: true,
       finisher: true,
       cardio: true,
+      banda: true,
       cum: "La FINAL, dupa ce ai terminat exercitiile cu greutati. Ritm de plimbare vioaie: viteza 4,5-5,5 km/h, inclinatie 2-4 % daca banda are. Ritmul corect e acela in care inca poti vorbi, dar nu ai mai putea canta. Fara alergare, niciodata.",
       lucreaza: "Inima, circulatia si arderea grasimii. Asta e partea care se vede cel mai mult pe cantar.",
       atentie: "NU te tine de bare in timp ce mergi - strica postura si injumatateste efortul. Daca ti se taie respiratia, scazi viteza, nu te opresti brusc. Ultimele 2 minute le faci lent, ca sa cobori pulsul.",
@@ -647,6 +650,7 @@ const PPL = {
       repsOnly: true,
       finisher: true,
       cardio: true,
+      banda: true,
       cum: "La FINAL, dupa ce ai terminat exercitiile cu greutati. Ritm de plimbare vioaie: viteza 4,5-5,5 km/h, inclinatie 2-4 % daca banda are. Ritmul corect e acela in care inca poti vorbi, dar nu ai mai putea canta. Fara alergare, niciodata.",
       lucreaza: "Inima, circulatia si arderea grasimii. Asta e partea care se vede cel mai mult pe cantar.",
       atentie: "NU te tine de bare in timp ce mergi - strica postura si injumatateste efortul. Daca ti se taie respiratia, scazi viteza, nu te opresti brusc. Ultimele 2 minute le faci lent, ca sa cobori pulsul.",
@@ -737,6 +741,7 @@ const PPL = {
       repsOnly: true,
       finisher: true,
       cardio: true,
+      banda: true,
       cum: "La FINAL, dupa ce ai terminat exercitiile cu greutati. Ritm de plimbare vioaie: viteza 4,5-5,5 km/h, inclinatie 2-4 % daca banda are. Ritmul corect e acela in care inca poti vorbi, dar nu ai mai putea canta. Fara alergare, niciodata.",
       lucreaza: "Inima, circulatia si arderea grasimii. Asta e partea care se vede cel mai mult pe cantar.",
       atentie: "NU te tine de bare in timp ce mergi - strica postura si injumatateste efortul. Daca ti se taie respiratia, scazi viteza, nu te opresti brusc. Ultimele 2 minute le faci lent, ca sa cobori pulsul.",
@@ -1604,6 +1609,69 @@ function nrSeturi(txt) {
   const m = (txt || "").match(/^(\d+)/);
   return m ? parseInt(m[1]) : 3;
 }
+
+function RandBanda({
+  s,
+  i,
+  setCell,
+  last
+}) {
+  const camp = (eticheta, cheie, placeholder, pas, culoare) => /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 15,
+      fontWeight: 800,
+      color: culoare,
+      marginBottom: 5,
+      textAlign: "center"
+    }
+  }, eticheta), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "decimal",
+    step: pas,
+    placeholder: placeholder,
+    value: s[cheie] || "",
+    onChange: e => setCell(i, cheie, e.target.value),
+    style: {
+      width: "100%",
+      padding: "14px 6px",
+      background: "rgba(0,0,0,.35)",
+      border: "2px solid " + culoare + "66",
+      borderRadius: 10,
+      color: "#e2e8f0",
+      fontSize: F.lg,
+      fontWeight: 800,
+      textAlign: "center",
+      fontFamily: "inherit",
+      outline: "none",
+      boxSizing: "border-box"
+    }
+  }));
+  const ultim = last && last.sets && last.sets[i];
+  return /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      alignItems: "flex-end"
+    }
+  }, camp("INCLINATIE %", "incl", "2", "0.5", "#fbbf24"), camp("VITEZA km/h", "kmh", "5", "0.1", "#22d3ee"), camp("MINUTE", "reps", "20", "1", "#4ade80")), ultim ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: F.xs,
+      color: "#64748b",
+      marginTop: 5
+    }
+  }, "ultima data: ", ultim.incl ? "inclinatie " + ultim.incl + " %  ·  " : "", ultim.kmh ? ultim.kmh + " km/h  ·  " : "", ultim.reps, " min") : null);
+}
+
 function ExCard({
   ex,
   idx,
@@ -1803,7 +1871,7 @@ function ExCard({
     }
   }, last.sets.map((s, i) => /*#__PURE__*/React.createElement("span", {
     key: i
-  }, s.kg ? s.kg + " kg × " : "", s.reps, " rep", i < last.sets.length - 1 ? "  ·  " : "")))) : null, esteAzi ? /*#__PURE__*/React.createElement("div", {
+  }, ex.banda ? (s.incl ? "inclinatie " + s.incl + " %  ·  " : "") + (s.kmh ? s.kmh + " km/h  ·  " : "") + s.reps + " min" : (s.kg ? s.kg + " kg × " : "") + s.reps + " rep", i < last.sets.length - 1 ? "  ·  " : "")))) : null, esteAzi ? /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 14
     }
@@ -1814,7 +1882,13 @@ function ExCard({
       color: "#cbd5e1",
       marginBottom: 10
     }
-  }, "SCRIE SETURILE DE AZI"), sets.map((s, i) => {
+  }, ex.banda ? "SCRIE CE AI FACUT PE BANDA" : "SCRIE SETURILE DE AZI"), sets.map((s, i) => {
+    if (ex.banda) return RandBanda({
+      s,
+      i,
+      setCell,
+      last
+    });
     const rec = getRecomandare(ex.name, i, ex);
     return /*#__PURE__*/React.createElement("div", {
       key: i,
